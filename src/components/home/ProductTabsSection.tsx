@@ -65,11 +65,18 @@ export function ProductTabsSection({ products }: ProductTabsSectionProps) {
       </div>
 
       {/* Grid */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
-        {filteredProducts.map((p, idx) => (
-          <ProductCard key={p.id} product={p} priority={idx < 4} />
-        ))}
-      </div>
+      {filteredProducts.length === 0 ? (
+        <div className="text-center py-16 border border-dashed border-zinc-200 dark:border-zinc-800 rounded-lg">
+          <p className="text-sm font-semibold text-zinc-600 dark:text-zinc-400">No products available right now.</p>
+          <p className="text-xs text-zinc-500 mt-1">Check back soon for new drops and fresh arrivals.</p>
+        </div>
+      ) : (
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
+          {filteredProducts.map((p, idx) => (
+            <ProductCard key={p.id} product={p} priority={idx < 4} />
+          ))}
+        </div>
+      )}
 
       {/* Bottom CTA */}
       <div className="mt-12 text-center">

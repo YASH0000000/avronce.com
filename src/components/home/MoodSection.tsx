@@ -107,10 +107,19 @@ export function MoodSection({ moods, allProducts }: MoodSectionProps) {
         </div>
 
         {/* Right Product Grid */}
-        <div className="lg:col-span-8 grid grid-cols-2 sm:grid-cols-3 gap-4">
-          {moodProducts.slice(0, 3).map((product, idx) => (
-            <ProductCard key={product.id} product={product} priority={idx === 0} />
-          ))}
+        <div className="lg:col-span-8 flex flex-col justify-center">
+          {moodProducts.length === 0 ? (
+            <div className="h-full min-h-[220px] flex flex-col items-center justify-center border border-dashed border-zinc-200 dark:border-zinc-800 rounded-sm p-8 text-center">
+              <p className="font-semibold text-sm text-zinc-700 dark:text-zinc-300">No items available in this mood collection.</p>
+              <p className="text-xs text-zinc-500 mt-1">Check back soon for new style curations.</p>
+            </div>
+          ) : (
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
+              {moodProducts.slice(0, 3).map((product, idx) => (
+                <ProductCard key={product.id} product={product} priority={idx === 0} />
+              ))}
+            </div>
+          )}
         </div>
 
       </div>

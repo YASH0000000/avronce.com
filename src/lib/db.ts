@@ -178,7 +178,7 @@ export async function readDb(): Promise<StoreDbSchema> {
   try {
     const rawTmp = await fs.readFile(RUNTIME_DB_PATH, 'utf-8');
     const parsedTmp = JSON.parse(rawTmp);
-    if (parsedTmp && Array.isArray(parsedTmp.products) && parsedTmp.products.length > 0) {
+    if (parsedTmp && Array.isArray(parsedTmp.products)) {
       globalThis.__avronce_db_cache__ = parsedTmp;
       return JSON.parse(JSON.stringify(parsedTmp));
     }

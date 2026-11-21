@@ -140,59 +140,65 @@ export function getProductsByCategory(category: string, limit?: number): Littleb
 
 export function getProductsByMood(moodId: string, limit?: number): LittleboxProduct[] {
   const mood = moodId.toLowerCase();
+  const products = (getActiveData().products || []) as unknown as LittleboxProduct[];
   let filtered: LittleboxProduct[] = [];
 
   if (mood === 'edgy') {
-    filtered = data.products.filter(
+    filtered = products.filter(
       (p) => p.category === 'Boots' || p.category === 'Bottoms' || p.tags?.some((t) => t.toLowerCase().includes('edgy') || t.toLowerCase().includes('club'))
     );
   } else if (mood === 'cute') {
-    filtered = data.products.filter(
+    filtered = products.filter(
       (p) => p.category === 'Dresses' || p.category === 'Tops' || p.tags?.some((t) => t.toLowerCase().includes('pink') || t.toLowerCase().includes('lace'))
     );
   } else if (mood === 'kpop') {
-    filtered = data.products.filter(
+    filtered = products.filter(
       (p) => p.category === 'Coords' || p.category === 'Tops' || p.category === 'Boots'
     );
   } else if (mood === 'sexy') {
-    filtered = data.products.filter(
+    filtered = products.filter(
       (p) => p.category === 'Dresses' || p.category === 'Heels & Platforms'
     );
   } else if (mood === 'cozy') {
-    filtered = data.products.filter(
+    filtered = products.filter(
       (p) => p.category === 'Bottoms' || p.category === 'Tops' || p.category === 'Flats & Mary Janes'
     );
   } else {
-    filtered = data.products.slice(0, 8);
+    filtered = products.slice(0, 8);
   }
 
-  if (filtered.length < 4) {
-    filtered = data.products.slice(0, 6);
+  if (filtered.length < 4 && products.length >= 4) {
+    filtered = products.slice(0, 6);
   }
 
   return limit ? filtered.slice(0, limit) : filtered;
 }
 
 export function getBestsellers(limit = 8): LittleboxProduct[] {
-  return data.products.filter((p) => p.isBestseller).slice(0, limit);
+  const products = (getActiveData().products || []) as unknown as LittleboxProduct[];
+  return products.filter((p) => p.isBestseller).slice(0, limit);
 }
 
 export function getFeaturedProducts(limit = 8): LittleboxProduct[] {
-  return data.products.filter((p) => p.isFeatured).slice(0, limit);
+  const products = (getActiveData().products || []) as unknown as LittleboxProduct[];
+  return products.filter((p) => p.isFeatured).slice(0, limit);
 }
 
 export function getFootwear(limit = 8): LittleboxProduct[] {
-  return data.products.filter((p) => p.type === 'Footwear').slice(0, limit);
+  const products = (getActiveData().products || []) as unknown as LittleboxProduct[];
+  return products.filter((p) => p.type === 'Footwear').slice(0, limit);
 }
 
 export function getDresses(limit = 8): LittleboxProduct[] {
-  return data.products.filter((p) => p.category === 'Dresses').slice(0, limit);
+  const products = (getActiveData().products || []) as unknown as LittleboxProduct[];
+  return products.filter((p) => p.category === 'Dresses').slice(0, limit);
 }
 
 export function searchProducts(query: string): LittleboxProduct[] {
   const q = query.toLowerCase().trim();
-  if (!q) return data.products;
-  return data.products.filter(
+  const products = (getActiveData().products || []) as unknown as LittleboxProduct[];
+  if (!q) return products;
+  return products.filter(
     (p) =>
       p.title.toLowerCase().includes(q) ||
       p.category.toLowerCase().includes(q) ||

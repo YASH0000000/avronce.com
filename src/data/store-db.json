@@ -246,9 +246,9 @@
   "adminSecurity": {
     "customPath": "admin-avronce",
     "username": "admin@avronce.com",
-    "passwordHash": "95935f1d77557d4d2d9f015e6f1ed3c8a05df9e5ed46677d957b01a99a4f037a795308c67e5d20eff86710d6f7909d5c18c840bae30901871edbc1cb6a948efb",
-    "salt": "77a4a9dd5dfca4d03b28104d3f784a1b",
+    "passwordHash": "8542a411909dd0b59b207ccc8dc3ecf0d3ea16c4b567c5a0933df24b59a2f1071a0830d9035d891ce3de62d071cf3210331b478481be76ddb8159a73d1d2e679",
+    "salt": "4d70a187ff1384a92dc05827268e59c7",
     "passwordProtected": true,
-    "lastUpdated": "2026-12-12T12:38:44.787Z"
+    "lastUpdated": "2026-12-30T09:48:16.186Z"
   }
 }
